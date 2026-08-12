@@ -1,9 +1,10 @@
-import { Dropbox, files } from "dropbox";
 import stream from "node:stream";
+
 import {
   GlobalOptions,
   makePromiseLimiter,
 } from "@blaahaj/dropbox-hacking-util";
+import { Dropbox, files } from "dropbox";
 
 import fixedChunkStream from "./fixed-chunk-stream.js";
 
@@ -104,9 +105,7 @@ export default (
                     })
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                     .catch((err: any) => {
-                      // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
                       debug(`finish failed`, JSON.stringify(err.error));
-                      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
                       reject(err);
                     })
                 );
